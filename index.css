@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FORZAR COMPORTAMIENTO NATIVO (ELIMINA EL REBOTE Y EL SCROLL DEL BODY) */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #121212;
+  
+  /* Bloquea el rebote elástico en iOS */
+  overscroll-behavior: none;
+  
+  /* Evita selección de texto */
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* Evita el color azul al tocar botones */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Definimos utilidades para Áreas Seguras por si Tailwind falla */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+
+/* Clase de utilidad para padding seguro */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
